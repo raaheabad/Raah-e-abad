@@ -135,8 +135,8 @@ export default function ServicesPage() {
           <section key={service.id} className="py-24 border-b border-brand-border/30 overflow-hidden">
             <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 w-full">
               <div className={`flex flex-col lg:flex-row gap-12 lg:gap-16 items-start ${idx % 2 === 1 ? 'lg:flex-row-reverse' : ''}`}>
-                
-                {/* Image Container Side */}
+
+
                 <motion.div
                   initial={{ opacity: 0, x: idx % 2 === 1 ? 30 : -30 }}
                   whileInView={{ opacity: 1, x: 0 }}
