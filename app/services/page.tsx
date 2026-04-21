@@ -5,89 +5,81 @@ import WhatsAppButton from "@/components/WhatsAppButton";
 import { Users, LayoutTemplate, HeartPulse, FileBadge, Sprout, Truck, HandCoins } from "lucide-react";
 import { motion } from "framer-motion";
 
-const detailedServices = [
+const detailedServices: any[] = [
   {
-    id: "venue",
-    icon: <Users className="w-8 h-8" />,
-    title: "1. Venue Arrangements",
-    bgImage: "/venue-bg.jpg", // Placeholder image path
-    description: "Comprehensive venue management ensuring a comfortable space for family and guests.",
-    features: [
-      { name: "Food catering for guests (per person)", price: "Est. PKR 500 - 1,500" },
-      { name: "Chairs, tables & tents setup", price: "Est. PKR 20,000 - 50,000" },
-      { name: "Prayer/condolence gathering arrangements", price: "Est. PKR 10,000 - 30,000" },
-      { name: "Complete event management", price: "Est. PKR 100,000+" },
+    id: "preparation",
+    icon: <HeartPulse className="w-8 h-8" />,
+    title: "1. Body Preparation",
+    bgImage: "/preparation-bg.jpg", // Placeholder image path
+    description: "Religious and professional washing (Ghusl) and shrouding (Kafan).",
+    price: "PKR 5,000 – 15,000",
+    subcategories: [
+      "Ghusl (ritual washing) at home",
+      "Ghusl at specialized facility",
+      "Dressing/shrouding (Kafan material)",
+      "Cold Storage (Per day)"
     ]
   },
   {
     id: "coffin",
     icon: <LayoutTemplate className="w-8 h-8" />,
-    title: "2. Coffin Services",
-    bgImage: "/coffin-bg.jpg", // Placeholder image path
+    title: "2. Coffin",
+    bgImage: "/coffin2.jpg", // Placeholder image path
     description: "A selection of respectful caskets, providing affordable and premium choices.",
-    features: [
-      { name: "Standard Unpolished Wooden Coffin", price: "Est. PKR 15,000" },
-      { name: "Polished Premium Wooden Casket", price: "Est. PKR 35,000+" },
-      { name: "Steel/Metal Core Coffin (Transportation)", price: "Est. PKR 50,000+" },
-      { name: "Imported Caskets", price: "Price on request" },
-    ]
-  },
-  {
-    id: "preparation",
-    icon: <HeartPulse className="w-8 h-8" />,
-    title: "3. Dead Body Preparation",
-    bgImage: "/preparation-bg.jpg", // Placeholder image path
-    description: "Religious and professional washing (Ghusl) and shrouding (Kafan).",
-    features: [
-      { name: "Ghusl (ritual washing) at home", price: "Est. PKR 5,000" },
-      { name: "Ghusl at specialized facility", price: "Est. PKR 15,000" },
-      { name: "Dressing/shrouding (Kafan material)", price: "Est. PKR 4,000 - 8,000" },
-      { name: "Cold Storage (Per day)", price: "Est. PKR 5,000 - 10,000" },
-    ]
-  },
-  {
-    id: "certification",
-    icon: <FileBadge className="w-8 h-8" />,
-    title: "4. Death Certification",
-    bgImage: "/certification-bg.jpg", // Placeholder image path
-    description: "Guidance and direct assistance for processing essential legal paperwork easily.",
-    features: [
-      { name: "Basic Hospital Certificate Assistance", price: "Est. PKR 5,000" },
-      { name: "Union Council Death Certificate Processing", price: "Est. PKR 10,000" },
-      { name: "Fast-track/Urgent Legal Paperwork", price: "Est. PKR 20,000" },
-      { name: "International Repatriation clearance", price: "Price on request" },
+    price: "PKR 5,000 – 20,000",
+    subcategories: [
+      "Standard Unpolished Wooden Coffin",
+      "Polished Premium Wooden Casket",
+      "Steel/Metal Core Coffin (Transportation)",
+      "Imported Caskets"
     ]
   },
   {
     id: "burial",
     icon: <Sprout className="w-8 h-8" />,
-    title: "5. Burial Services",
-    bgImage: "/burial-bg.jpg", // Placeholder image path
+    title: "3. Burial (Grave + Digging)",
+    bgImage: "/burial2.jpg", // Placeholder image path
     description: "Complete physical grave preparation, allocation, and cemetery coordination.",
-    features: [
-      { name: "Grave Allocation & Purchasing", price: "Est. PKR 50,000 - 200,000" },
-      { name: "Grave Digging & Preparation", price: "Est. PKR 15,000" },
-      { name: "Masonry and Solidification (Pakki Qabr)", price: "Est. PKR 30,000+" },
-      { name: "Tombstone & Engraving", price: "Est. PKR 15,000 - 50,000" },
+    price: "PKR 8,000 – 100,000+",
+    subcategories: [
+      "Grave Allocation & Purchasing",
+      "Grave Digging & Preparation",
+      "Masonry and Solidification (Pakki Qabr)",
+      "Tombstone & Engraving"
     ]
   },
   {
     id: "transport",
     icon: <Truck className="w-8 h-8" />,
-    title: "6. Transportation of Deceased",
+    title: "4. Transportation",
     bgImage: "/transport-bg.jpg", // Placeholder image path
     description: "Respectful ambulance and hearse services for timely transfer of the deceased.",
-    features: [
-      { name: "Local Home to Mosque/Graveyard Transport", price: "Est. PKR 5,000 - 10,000" },
-      { name: "Standard Ambulance Service", price: "Est. PKR 8,000" },
-      { name: "VIP Hearse Service", price: "Est. PKR 25,000+" },
-      { name: "Long-distance/City to City Transportation", price: "Est. PKR 50/km + base fee" },
+    price: "PKR 2,000 – 8,000",
+    subcategories: [
+      "Local Home to Mosque/Graveyard Transport",
+      "Standard Ambulance Service",
+      "VIP Hearse Service",
+      "Long-distance/City to City Transportation"
+    ]
+  },
+  {
+    id: "venue",
+    icon: <Users className="w-8 h-8" />,
+    title: "5. Catering",
+    bgImage: "/catering2.jpg", // Placeholder image path
+    description: "Comprehensive catering management ensuring comfortable food arrangements for family and guests.",
+    price: "PKR 10,000 – 50,000+",
+    subcategories: [
+      "Food catering for guests (per person)",
+      "Chairs, tables & tents setup",
+      "Prayer/condolence gathering arrangements",
+      "Complete event management"
     ]
   },
   {
     id: "support",
     icon: <HandCoins className="w-8 h-8" />,
-    title: "7. Quota System / Financial Support",
+    title: "6. Quota System / Financial Support",
     bgImage: "/support-bg.jpg", // Placeholder image path
     description: "For families unable to afford expenses. Driven strictly by donations and charity.",
     features: [
@@ -185,20 +177,41 @@ export default function ServicesPage() {
                   >
                     <div className="bg-brand-surface/80 px-6 py-5 border-b border-brand-border">
                       <h3 className="text-lg font-medium text-brand-light tracking-wide uppercase flex items-center">
-                        Subcategories & Estimates
+                        {service.features ? "Subcategories & Estimates" : "Included Services & Estimate"}
                       </h3>
                     </div>
                     <div className="divide-y divide-brand-border/50 bg-brand-dark/30">
-                      {service.features.map((feature, fIdx) => (
-                        <div key={fIdx} className="px-6 py-5 flex flex-col sm:flex-row sm:justify-between sm:items-center gap-4 hover:bg-brand-surface/40 transition-colors">
-                          <span className="text-brand-light/90 font-medium text-base">
-                            {feature.name}
-                          </span>
-                          <span className="text-brand-gold font-mono text-sm tracking-wide bg-brand-dark px-3 py-1.5 rounded-md border border-brand-gold/20 shrink-0 shadow-sm">
-                            {feature.price}
-                          </span>
-                        </div>
-                      ))}
+                      {service.features ? (
+                        service.features.map((feature: any, fIdx: number) => (
+                          <div key={fIdx} className="px-6 py-5 flex flex-col sm:flex-row sm:justify-between sm:items-center gap-4 hover:bg-brand-surface/40 transition-colors">
+                            <span className="text-brand-light/90 font-medium text-base">
+                              {feature.name}
+                            </span>
+                            <span className="text-brand-gold font-mono text-sm tracking-wide bg-brand-dark px-3 py-1.5 rounded-md border border-brand-gold/20 shrink-0 shadow-sm">
+                              {feature.price}
+                            </span>
+                          </div>
+                        ))
+                      ) : (
+                        <>
+                          {service.subcategories?.map((sub: string, sIdx: number) => (
+                            <div key={sIdx} className="px-6 py-4 hover:bg-brand-surface/40 transition-colors flex items-center gap-3">
+                              <div className="w-1.5 h-1.5 rounded-full bg-brand-gold/50" />
+                              <span className="text-brand-light/80 text-base">
+                                {sub}
+                              </span>
+                            </div>
+                          ))}
+                          <div className="px-6 py-5 flex flex-col sm:flex-row sm:justify-between sm:items-center gap-4 bg-brand-surface/20 border-t border-brand-border">
+                            <span className="text-brand-light font-medium text-base">
+                              Overall Price Range
+                            </span>
+                            <span className="text-brand-gold font-mono text-base tracking-wide bg-brand-dark px-4 py-2 rounded-md border border-brand-gold/20 shrink-0 shadow-sm">
+                              {service.price}
+                            </span>
+                          </div>
+                        </>
+                      )}
                     </div>
                   </motion.div>
 
