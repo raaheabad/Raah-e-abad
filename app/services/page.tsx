@@ -12,12 +12,24 @@ const detailedServices: any[] = [
     title: "1. Body Preparation",
     bgImage: "/preparation-bg.jpg", // Placeholder image path
     description: "Religious and professional washing (Ghusl) and shrouding (Kafan).",
-    price: "PKR 5,000 – 15,000",
+    price: "PKR 6,000 – 18,000",
     subcategories: [
       "Ghusl (ritual washing) at home",
       "Ghusl at specialized facility",
       "Dressing/shrouding (Kafan material)",
       "Cold Storage (Per day)"
+    ],
+    features: [
+      { type: "header", name: "Male Deceased" },
+      { name: "Urban Areas", price: "PKR 10,000 – 15,000" },
+      { name: "Semi-Urban", price: "PKR 8,000 – 12,000" },
+      { name: "Rural Areas", price: "PKR 6,000 – 10,000" },
+      { isNote: true, name: "👉 Slightly lower cost due to simpler preparation" },
+      { type: "header", name: "Female Deceased" },
+      { name: "Urban Areas", price: "PKR 12,000 – 18,000" },
+      { name: "Semi-Urban", price: "PKR 10,000 – 15,000" },
+      { name: "Rural Areas", price: "PKR 8,000 – 12,000" },
+      { isNote: true, name: "👉 Slightly higher cost due to: More careful handling, female staff requirement, and additional preparation steps" }
     ]
   },
   {
@@ -40,12 +52,25 @@ const detailedServices: any[] = [
     title: "3. Burial (Grave + Digging)",
     bgImage: "/burial2.jpg", // Placeholder image path
     description: "Complete physical grave preparation, allocation, and cemetery coordination.",
-    price: "PKR 8,000 – 100,000+",
+    price: "PKR 8,000 – 30,000+",
     subcategories: [
       "Grave Allocation & Purchasing",
       "Grave Digging & Preparation",
       "Masonry and Solidification (Pakki Qabr)",
       "Tombstone & Engraving"
+    ],
+    features: [
+      { type: "header", name: "Urban Areas (City – e.g., DHA, Gulberg, Johar Town)" },
+      { name: "Standard Burial", price: "PKR 15,000 – 20,000" },
+      { name: "Premium Burial (better grave prep, faster service)", price: "PKR 20,000 – 30,000" },
+      { isNote: true, name: "👉 Reason: Higher labor cost, expectations, and graveyard charges" },
+      { type: "header", name: "Semi-Urban Areas" },
+      { name: "Burial Cost", price: "PKR 12,000 – 18,000" },
+      { type: "header", name: "Rural / Village Areas (e.g., Raiwind outskirts, villages)" },
+      { name: "Burial Cost", price: "PKR 8,000 – 12,000" },
+      { isNote: true, name: "👉 Lower cost due to community support, but fewer facilities" },
+      { type: "header", name: "Additional Note (Optional add-on)" },
+      { name: "Grave reservation / urgent arrangement", price: "+ PKR 3,000 – 5,000" }
     ]
   },
   {
@@ -177,40 +202,67 @@ export default function ServicesPage() {
                   >
                     <div className="bg-brand-surface/80 px-6 py-5 border-b border-brand-border">
                       <h3 className="text-lg font-medium text-brand-light tracking-wide uppercase flex items-center">
-                        {service.features ? "Subcategories & Estimates" : "Included Services & Estimate"}
+                        {service.features ? "Detailed Pricing & Estimates" : "Included Services & Estimate"}
                       </h3>
                     </div>
                     <div className="divide-y divide-brand-border/50 bg-brand-dark/30">
-                      {service.features ? (
-                        service.features.map((feature: any, fIdx: number) => (
-                          <div key={fIdx} className="px-6 py-5 flex flex-col sm:flex-row sm:justify-between sm:items-center gap-4 hover:bg-brand-surface/40 transition-colors">
-                            <span className="text-brand-light/90 font-medium text-base">
-                              {feature.name}
-                            </span>
-                            <span className="text-brand-gold font-mono text-sm tracking-wide bg-brand-dark px-3 py-1.5 rounded-md border border-brand-gold/20 shrink-0 shadow-sm">
-                              {feature.price}
-                            </span>
-                          </div>
-                        ))
-                      ) : (
+                      {service.subcategories && (
                         <>
-                          {service.subcategories?.map((sub: string, sIdx: number) => (
-                            <div key={sIdx} className="px-6 py-4 hover:bg-brand-surface/40 transition-colors flex items-center gap-3">
+                          {service.subcategories.map((sub: string, sIdx: number) => (
+                            <div key={`sub-${sIdx}`} className="px-6 py-4 hover:bg-brand-surface/40 transition-colors flex items-center gap-3">
                               <div className="w-1.5 h-1.5 rounded-full bg-brand-gold/50" />
                               <span className="text-brand-light/80 text-base">
                                 {sub}
                               </span>
                             </div>
                           ))}
-                          <div className="px-6 py-5 flex flex-col sm:flex-row sm:justify-between sm:items-center gap-4 bg-brand-surface/20 border-t border-brand-border">
-                            <span className="text-brand-light font-medium text-base">
-                              Overall Price Range
-                            </span>
-                            <span className="text-brand-gold font-mono text-base tracking-wide bg-brand-dark px-4 py-2 rounded-md border border-brand-gold/20 shrink-0 shadow-sm">
-                              {service.price}
-                            </span>
-                          </div>
                         </>
+                      )}
+                      
+                      {service.features && (
+                        service.features.map((feature: any, fIdx: number) => {
+                          if (feature.type === 'header') {
+                            return (
+                              <div key={`feat-${fIdx}`} className="px-6 py-3 bg-brand-surface/40 border-y border-brand-border/50 mt-2">
+                                <span className="text-brand-light font-semibold text-sm tracking-wider uppercase text-brand-gold/90">
+                                  {feature.name}
+                                </span>
+                              </div>
+                            );
+                          }
+                          if (feature.isNote) {
+                            return (
+                              <div key={`feat-${fIdx}`} className="px-6 py-3 bg-brand-dark/40 border-l-2 border-brand-gold/50">
+                                <span className="text-brand-light/70 text-sm italic">
+                                  {feature.name}
+                                </span>
+                              </div>
+                            );
+                          }
+                          return (
+                            <div key={`feat-${fIdx}`} className="px-6 py-4 flex flex-col sm:flex-row sm:justify-between sm:items-center gap-4 hover:bg-brand-surface/40 transition-colors">
+                              <span className="text-brand-light/90 font-medium text-base">
+                                {feature.name}
+                              </span>
+                              {feature.price && (
+                                <span className="text-brand-gold font-mono text-sm tracking-wide bg-brand-dark px-3 py-1.5 rounded-md border border-brand-gold/20 shrink-0 shadow-sm">
+                                  {feature.price}
+                                </span>
+                              )}
+                            </div>
+                          );
+                        })
+                      )}
+
+                      {service.price && (
+                        <div className="px-6 py-5 flex flex-col sm:flex-row sm:justify-between sm:items-center gap-4 bg-brand-surface/20 border-t border-brand-border">
+                          <span className="text-brand-light font-medium text-base">
+                            Overall Price Range
+                          </span>
+                          <span className="text-brand-gold font-mono text-base tracking-wide bg-brand-dark px-4 py-2 rounded-md border border-brand-gold/20 shrink-0 shadow-sm">
+                            {service.price}
+                          </span>
+                        </div>
                       )}
                     </div>
                   </motion.div>
